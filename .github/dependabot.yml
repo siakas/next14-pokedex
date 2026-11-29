@@ -4,11 +4,27 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 3
     groups:
       npm-minor-and-patch:
         update-types:
           - "minor"
           - "patch"
+      next-major:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+        update-types:
+          - "major"
+      react-major:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - "major"
 
   - package-ecosystem: "github-actions"
     directory: "/"
