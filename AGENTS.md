@@ -24,3 +24,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - テストは PokeAPI にアクセスしません。MSW が `tests/mocks/pokeapi/` の `resolvePokeApi` で応答し、差し替えていないリクエストはテストの失敗になります
 - テストのファイルは `tests/unit/` の下に、対象のパスを写して置きます（例：`tests/unit/utils/weaknesses.test.ts`）。PokeAPI のデータは `tests/fixtures/pokeapi/` のフィクスチャを使います
 - watch のモードでは実行しません。人が監視しながら書くときは、`pnpm exec vitest` を直接使います
+
+## 編集のたびに実行されるフォーマットとリント
+
+Claude Code では、ファイルを編集・作成するたびに、`.claude/settings.json` の `PostToolUse` のフックが `.claude/hooks/format-and-lint.mjs` を実行します。編集したファイルにだけ、コミット時の lint-staged と同じ処理を行います。
+
+| 拡張子                                    | 実行するコマンド                    |
+| ----------------------------------------- | ----------------------------------- |
+| `js`・`jsx`・`ts`・`tsx`                  | `eslint --fix` → `prettier --write` |
+| `mjs`・`json`・`md`・`css`・`yaml`・`yml` | `prettier --write`                  |
+
+- `eslint --fix` で直せないエラーが残ると、フックは終了コード 2 で終わり、ESLint の出力が Claude Code に伝わります。伝えられたエラーは、作業を続ける前に直します
+- フックはファイルを書き換えるため、編集のあとにファイルの内容が変わることがあります
+- `package.json` の `lint-staged` の設定を変えたときは、`.claude/hooks/format-and-lint.mjs` の拡張子の一覧とコマンドも合わせて変えます
