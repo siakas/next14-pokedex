@@ -14,15 +14,18 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 1. 静的解析：`pnpm lint`・`pnpm exec tsc --noEmit`・`pnpm format:check`
 2. テスト：`pnpm test`
+3. E2E テスト（下の表の「いつ実行するか」に当たるとき）：`pnpm test:e2e`
 
-| コマンド                                                   | 内容                                      | 実行時間の目安 | いつ実行するか                          |
-| ---------------------------------------------------------- | ----------------------------------------- | -------------- | --------------------------------------- |
-| `pnpm lint`・`pnpm exec tsc --noEmit`・`pnpm format:check` | 静的解析                                  | 30 秒以内      | すべての変更のあと                      |
-| `pnpm test:unit`                                           | 単体テスト（`vitest run --project unit`） | 10 秒以内      | `utils/`・`lib/`・`store/` を変えたとき |
-| `pnpm test`                                                | すべての Vitest のテスト（`vitest run`）  | 60 秒以内      | すべての変更のあと                      |
+| コマンド                                                   | 内容                                                                 | 実行時間の目安          | いつ実行するか                                                                 |
+| ---------------------------------------------------------- | -------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------ |
+| `pnpm lint`・`pnpm exec tsc --noEmit`・`pnpm format:check` | 静的解析                                                             | 30 秒以内               | すべての変更のあと                                                             |
+| `pnpm test:unit`                                           | 単体テスト（`vitest run --project unit`）                            | 10 秒以内               | `utils/`・`lib/`・`store/` を変えたとき                                        |
+| `pnpm test`                                                | すべての Vitest のテスト（`vitest run`）                             | 60 秒以内               | すべての変更のあと                                                             |
+| `pnpm test:e2e`                                            | E2E テスト（`playwright test`。`next build` と `next start` を含む） | ビルドを含めて 3 分以内 | `pages/`・`components/`・`hooks/`・`store/`・依存関係を変えたとき、PR を作る前 |
 
 - テストは PokeAPI にアクセスしません。MSW が `tests/mocks/pokeapi/` の `resolvePokeApi` で応答し、差し替えていないリクエストはテストの失敗になります
 - テストのファイルは `tests/unit/` の下に、対象のパスを写して置きます（例：`tests/unit/utils/weaknesses.test.ts`）。PokeAPI のデータは `tests/fixtures/pokeapi/` のフィクスチャを使います
+- E2E テストは `e2e/` に置き、`@playwright/test` ではなく `e2e/fixtures/network.ts` から `test`・`expect` を import します。PokeAPI には `resolvePokeApi`、`/_next/image` には 1×1 の PNG が応答し、それ以外の `localhost` 以外へのリクエストはテストの失敗になります。初めて実行する前に、`pnpm exec playwright install chromium` でブラウザを入れます
 - watch のモードでは実行しません。人が監視しながら書くときは、`pnpm exec vitest` を直接使います
 
 ## 編集のたびに実行されるフォーマットとリント
