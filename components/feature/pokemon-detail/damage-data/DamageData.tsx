@@ -2,11 +2,14 @@ import { DataCard } from "@/components/feature/pokemon-detail/DataCard";
 import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { DamageDataList } from "@/components/feature/pokemon-detail/damage-data/DamageDataList";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
+import { useShallow } from "zustand/react/shallow";
 
 export const DamageData = () => {
-  const { weaknesses } = usePokemonDetailStore((state) => ({
-    weaknesses: state.weaknesses,
-  }));
+  const { weaknesses } = usePokemonDetailStore(
+    useShallow((state) => ({
+      weaknesses: state.weaknesses,
+    })),
+  );
 
   if (!weaknesses) return null;
 

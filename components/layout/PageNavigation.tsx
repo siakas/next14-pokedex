@@ -3,13 +3,16 @@ import { useGetPokemonList } from "@/hooks/useGetPokemonList";
 import { cn } from "@/lib/utils";
 import { usePokemonListStore } from "@/store/pokemonListStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useShallow } from "zustand/react/shallow";
 
 export const PageNavigation = () => {
   const { handlePrevButton, handleNextButton } = useGetPokemonList();
-  const { currentPage, limit } = usePokemonListStore((state) => ({
-    currentPage: state.currentPage,
-    limit: state.limit,
-  }));
+  const { currentPage, limit } = usePokemonListStore(
+    useShallow((state) => ({
+      currentPage: state.currentPage,
+      limit: state.limit,
+    })),
+  );
 
   const commonButtonStyle =
     "bg-blue-500 text-white hover:bg-blue-700 dark:bg-neutral-800 dark:hover:bg-neutral-700";

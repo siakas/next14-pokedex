@@ -11,11 +11,14 @@ import {
 } from "@/components/ui/table";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { statsMapping } from "@/utils/translator";
+import { useShallow } from "zustand/react/shallow";
 
 export const StatData = () => {
-  const { pokemon } = usePokemonDetailStore((state) => ({
-    pokemon: state.pokemon,
-  }));
+  const { pokemon } = usePokemonDetailStore(
+    useShallow((state) => ({
+      pokemon: state.pokemon,
+    })),
+  );
 
   /** ステータス値ごとにプログレスバーのスタイルを変更 */
   const statRanker = (stat: number): string => {

@@ -4,14 +4,17 @@ import { cn } from "@/lib/utils";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
+import { useShallow } from "zustand/react/shallow";
 
 const commonButtonStyle =
   "bg-blue-500 text-white hover:bg-blue-700 dark:bg-neutral-800 dark:hover:bg-neutral-700";
 
 export const PokemonDetailHeader = () => {
-  const { pokemon } = usePokemonDetailStore((state) => ({
-    pokemon: state.pokemon,
-  }));
+  const { pokemon } = usePokemonDetailStore(
+    useShallow((state) => ({
+      pokemon: state.pokemon,
+    })),
+  );
 
   const dexNumber = `#${pokemon?.id.toString().padStart(4, "0")}`;
 

@@ -9,12 +9,15 @@ import {
 import { LIMIT_OPTIONS } from "@/consts/limit";
 import { isValidLimit } from "@/lib/utils";
 import { usePokemonListStore } from "@/store/pokemonListStore";
+import { useShallow } from "zustand/react/shallow";
 
 export const SelectLimit = () => {
-  const { limit, setLimit } = usePokemonListStore((state) => ({
-    limit: state.limit,
-    setLimit: state.actions.setLimit,
-  }));
+  const { limit, setLimit } = usePokemonListStore(
+    useShallow((state) => ({
+      limit: state.limit,
+      setLimit: state.actions.setLimit,
+    })),
+  );
 
   const handleChange = (value: string) => {
     const newLimit = Number(value);

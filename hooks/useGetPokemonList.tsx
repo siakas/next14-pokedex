@@ -3,6 +3,7 @@ import { getPokemonList } from "@/utils/pokemon";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/router";
 import { useCallback, useEffect } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 /**
  * カスタムフック：ポケモンリストの取得と管理を行う
@@ -11,11 +12,11 @@ import { useCallback, useEffect } from "react";
 export const useGetPokemonList = () => {
   const router = useRouter();
   const { currentPage, limit, setCurrentPage } = usePokemonListStore(
-    (state) => ({
+    useShallow((state) => ({
       currentPage: state.currentPage,
       limit: state.limit,
       setCurrentPage: state.actions.setCurrentPage,
-    }),
+    })),
   );
 
   // URL のクエリパラメータとストアの状態を同期

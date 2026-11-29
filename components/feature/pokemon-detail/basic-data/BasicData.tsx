@@ -3,13 +3,16 @@ import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { growthRateMapping, statsMapping } from "@/utils/translator";
+import { useShallow } from "zustand/react/shallow";
 
 export const BasicData = () => {
-  const { pokemon, species, abilities } = usePokemonDetailStore((state) => ({
-    pokemon: state.pokemon,
-    species: state.species,
-    abilities: state.abilities,
-  }));
+  const { pokemon, species, abilities } = usePokemonDetailStore(
+    useShallow((state) => ({
+      pokemon: state.pokemon,
+      species: state.species,
+      abilities: state.abilities,
+    })),
+  );
 
   // 倒したときに得られる努力値を取得
   const effortYield = pokemon?.stats.find((stat) => stat.effort !== 0);

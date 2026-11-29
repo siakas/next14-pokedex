@@ -2,11 +2,14 @@ import { DataCard } from "@/components/feature/pokemon-detail/DataCard";
 import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import Image from "next/image";
+import { useShallow } from "zustand/react/shallow";
 
 export const OtherLang = () => {
-  const { species } = usePokemonDetailStore((state) => ({
-    species: state.species,
-  }));
+  const { species } = usePokemonDetailStore(
+    useShallow((state) => ({
+      species: state.species,
+    })),
+  );
 
   // 取得する言語のインデックス
   const index = [

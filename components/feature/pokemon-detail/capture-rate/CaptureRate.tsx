@@ -2,12 +2,15 @@ import { DataCard } from "@/components/feature/pokemon-detail/DataCard";
 import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { CaptureRateProgress } from "@/components/feature/pokemon-detail/capture-rate/CaptureRateProgress";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
+import { useShallow } from "zustand/react/shallow";
 
 export const CaptureRate = () => {
-  const { pokemon, species } = usePokemonDetailStore((state) => ({
-    pokemon: state.pokemon,
-    species: state.species,
-  }));
+  const { pokemon, species } = usePokemonDetailStore(
+    useShallow((state) => ({
+      pokemon: state.pokemon,
+      species: state.species,
+    })),
+  );
 
   if (!pokemon || !species) return null;
 

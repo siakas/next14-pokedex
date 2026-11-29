@@ -7,15 +7,16 @@ import { cn } from "@/lib/utils";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import Image from "next/image";
 import { useState } from "react";
+import { useShallow } from "zustand/react/shallow";
 
 export const MainInfo = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const { pokemon, pokemonJaName, pokemonJaGenus } = usePokemonDetailStore(
-    (state) => ({
+    useShallow((state) => ({
       pokemon: state.pokemon,
       pokemonJaName: state.pokemonJaName,
       pokemonJaGenus: state.pokemonJaGenus,
-    }),
+    })),
   );
 
   if (!pokemon || !pokemonJaName || !pokemonJaGenus) return null;

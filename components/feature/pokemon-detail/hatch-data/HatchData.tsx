@@ -3,11 +3,14 @@ import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
 import { eggGroupMapping } from "@/utils/translator";
+import { useShallow } from "zustand/react/shallow";
 
 export const HatchData = () => {
-  const { species } = usePokemonDetailStore((state) => ({
-    species: state.species,
-  }));
+  const { species } = usePokemonDetailStore(
+    useShallow((state) => ({
+      species: state.species,
+    })),
+  );
 
   if (!species) return null;
 

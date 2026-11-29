@@ -1,11 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { usePokemonListStore } from "@/store/pokemonListStore";
 import Link from "next/link";
+import { useShallow } from "zustand/react/shallow";
 
 export const BackToList = () => {
-  const { currentPage } = usePokemonListStore((state) => ({
-    currentPage: state.currentPage,
-  }));
+  const { currentPage } = usePokemonListStore(
+    useShallow((state) => ({
+      currentPage: state.currentPage,
+    })),
+  );
 
   return (
     <Button

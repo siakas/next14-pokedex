@@ -7,15 +7,18 @@ import { MainInfo } from "@/components/feature/pokemon-detail/main-info/MainInfo
 import { OtherLang } from "@/components/feature/pokemon-detail/other-lang/OtherLang";
 import { StatData } from "@/components/feature/pokemon-detail/stat-data/StatData";
 import { usePokemonDetailStore } from "@/store/pokemonDetailStore";
+import { useShallow } from "zustand/react/shallow";
 
 export const PokemonDetail = () => {
   const { pokemon, species, pokemonJaName, pokemonJaGenus } =
-    usePokemonDetailStore((state) => ({
-      pokemon: state.pokemon,
-      species: state.species,
-      pokemonJaName: state.pokemonJaName,
-      pokemonJaGenus: state.pokemonJaGenus,
-    }));
+    usePokemonDetailStore(
+      useShallow((state) => ({
+        pokemon: state.pokemon,
+        species: state.species,
+        pokemonJaName: state.pokemonJaName,
+        pokemonJaGenus: state.pokemonJaGenus,
+      })),
+    );
 
   if (!pokemon || !species || !pokemonJaName || !pokemonJaGenus) return null;
 
