@@ -20,6 +20,7 @@
 ファイルを小さくするため、取得したレスポンスを次のように絞っています。`types/` の型が求めるキーは消さず、長い配列だけを減らしています。
 
 - 言語ごとの配列（`names`・`genera`・`flavor_text_entries`・`effect_entries`・`form_descriptions`）は、`ja-hrkt`・`ja`・`en` だけを残す。`flavor_text_entries` は言語ごとに先頭の 1 件だけにする
+  - ただし、`pokemon-species` の `names` は絞らず、実際のレスポンスの並びのまま、すべての言語を残す。詳細ページの「言語別の名称」（`components/feature/pokemon-detail/other-lang/OtherLang.tsx`）が、`names` を配列の位置（8・5・4・2）で読むため。`names` は 2026-11-29 に取り直した（#50）
 - `pokemon`：`moves` は先頭の 2 件（それぞれの `version_group_details` は先頭の 1 件）、`game_indices` は先頭の 2 件、`held_items` は空にする。型にない `cries`・`past_stats` は消す
 - `pokemon-species`：`pokedex_numbers` は先頭の 2 件にする
 - `type`：`moves`・`pokemon` は先頭の 3 件、`game_indices` は先頭の 2 件にする。型にない `sprites` は消す
