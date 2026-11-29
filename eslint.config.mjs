@@ -25,6 +25,9 @@ export default [
       "src/env.d.ts",
       "**/*.cjs",
       "**/*.mjs",
+      // Playwright が作るテストの成果物（HTML のレポートと、失敗時のトレース）
+      "playwright-report/",
+      "test-results/",
     ],
   },
   ...nextVitals,
