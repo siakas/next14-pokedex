@@ -78,3 +78,37 @@ jobs:
       - run: pnpm install --frozen-lockfile
 
       - run: pnpm build
+
+  # 実際のブラウザで画面の操作を確かめる。静的解析・単体テスト・ビルドでは見つからない、描画時の不具合を見つける
+  e2e:
+    name: e2e
+    runs-on: ubuntu-latest
+    # playwright.config.ts の webServer が、テストの前に next build を実行するため長めにする
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: package.json
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Chromium と、Ubuntu で動かすための依存ライブラリを入れる
+      - run: pnpm exec playwright install --with-deps chromium
+
+      # PokeAPI と画像には page.route が応答するため、テストの実行中は外部にアクセスしない
+      - run: pnpm test:e2e
+
+      # 失敗したテストのトレース（DOM とネットワークの記録）を残す
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
