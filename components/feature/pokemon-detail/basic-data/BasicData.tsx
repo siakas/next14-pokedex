@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { DataCard } from "@/components/feature/pokemon-detail/DataCard";
 import { Heading } from "@/components/feature/pokemon-detail/Heading";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
@@ -11,8 +13,8 @@ export const BasicData = () => {
     abilities: state.abilities,
   }));
 
-  // 倒したときに得られる努力値を取得
-  const effortYield = pokemon?.stats.find((stat) => stat.effort !== 0);
+  // 倒したときに得られる努力値を、努力値を持つすべてのステータスについて取得
+  const effortYields = pokemon?.stats.filter((stat) => stat.effort !== 0) ?? [];
 
   if (!pokemon || !species || !abilities) return null;
 
@@ -52,11 +54,12 @@ export const BasicData = () => {
             <TableRow>
               <TableCell className="font-bold">取得努力値：</TableCell>
               <TableCell>
-                {effortYield && (
-                  <>
+                {effortYields.map((effortYield, index) => (
+                  <Fragment key={effortYield.stat.name}>
+                    {index > 0 && " / "}
                     {statsMapping[effortYield.stat.name]}＋{effortYield.effort}
-                  </>
-                )}
+                  </Fragment>
+                ))}
               </TableCell>
             </TableRow>
           </TableBody>
