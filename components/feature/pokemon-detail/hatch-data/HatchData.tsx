@@ -23,7 +23,7 @@ export const HatchData = () => {
                 <ul className="flex">
                   {species.egg_groups.map((group) => (
                     <li
-                      className="[&:not(:first-child)]:before:mx-2 [&:not(:first-child)]:before:content-['/']"
+                      className="whitespace-nowrap [&:not(:first-child)]:before:mx-2 [&:not(:first-child)]:before:content-['/']"
                       key={group.name}
                     >
                       {eggGroupMapping[group.name]}

@@ -46,11 +46,11 @@ export const Card = ({ pokemonId }: Props) => {
         )}
       />
       <p className="mt-3 text-sm font-bold">{pokemonJaName}</p>
-      <div className="mt-2 flex flex-col gap-1 sm:flex-row">
+      <div className="mt-2 flex flex-wrap justify-center gap-1">
         {pokemon.types.map((type) => (
           <span
             key={type.slot}
-            className="text-shadow mb-1 block w-[4.6rem] rounded py-1 text-center text-xs font-bold leading-normal text-white"
+            className="text-shadow block w-[4.6rem] max-w-full rounded py-1 text-center text-xs font-bold leading-normal text-white"
             // PokeAPI が 18 タイプ以外を返しても描画を止めない
             style={{ backgroundColor: POKEMON_TYPES[type.type.name]?.color }}
           >
