@@ -30,7 +30,7 @@ export const PokemonDetailHeader = () => {
           id === 1 && "pointer-events-none opacity-0 invisible",
         )}
       >
-        <Link href={`/pokemon/${prevId}`}>
+        <Link href={`/pokemon/${prevId}`} aria-label="前のポケモン">
           <ChevronLeft className="size-6" />
         </Link>
       </Button>
@@ -39,7 +39,7 @@ export const PokemonDetailHeader = () => {
       <DexNumber dexNumber={dexNumber} />
 
       <Button asChild size="icon" className={cn(commonButtonStyle)}>
-        <Link href={`/pokemon/${nextId}`}>
+        <Link href={`/pokemon/${nextId}`} aria-label="次のポケモン">
           <ChevronRight className="size-6" />
         </Link>
       </Button>

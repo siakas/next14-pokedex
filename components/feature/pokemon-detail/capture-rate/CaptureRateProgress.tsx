@@ -21,11 +21,11 @@ export const CaptureRateProgress = ({ captureRate, pokemonHP }: Props) => {
 
   return (
     <div className="flex flex-col-reverse items-center gap-1">
-      <h3 className="relative mt-auto box-border inline-flex h-7 max-w-fit items-center justify-between whitespace-nowrap rounded-full bg-gray-700 px-1 text-sm text-white">
+      <span className="relative mt-auto box-border inline-flex h-7 max-w-fit items-center justify-between whitespace-nowrap rounded-full bg-gray-700 px-1 text-sm text-white">
         <span className="flex-1 px-2 font-bold text-inherit">
           捕獲係数：{captureRate}
         </span>
-      </h3>
+      </span>
       <div className="relative size-[163px]">
         <svg
           className="absolute left-0 top-0 size-full -rotate-90"
