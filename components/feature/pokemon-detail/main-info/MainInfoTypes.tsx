@@ -15,7 +15,8 @@ export const MainInfoTypes = ({ types }: Props) => {
         {types.map((type) => (
           <span
             className="text-shadow mb-1 block w-[4.2rem] rounded py-1 text-center text-xs font-semibold leading-normal text-white"
-            style={{ backgroundColor: POKEMON_TYPES[type.type.name].color }}
+            // PokeAPI が 18 タイプ以外を返しても描画を止めない
+            style={{ backgroundColor: POKEMON_TYPES[type.type.name]?.color }}
             key={type.slot}
           >
             {typesMapping[type.type.name]}

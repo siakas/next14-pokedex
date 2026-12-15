@@ -51,7 +51,8 @@ export const Card = ({ pokemonId }: Props) => {
           <span
             key={type.slot}
             className="text-shadow mb-1 block w-[4.6rem] rounded py-1 text-center text-xs font-bold leading-normal text-white"
-            style={{ backgroundColor: POKEMON_TYPES[type.type.name].color }}
+            // PokeAPI が 18 タイプ以外を返しても描画を止めない
+            style={{ backgroundColor: POKEMON_TYPES[type.type.name]?.color }}
           >
             {typesMapping[type.type.name]}
           </span>

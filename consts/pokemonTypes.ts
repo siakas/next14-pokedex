@@ -29,4 +29,4 @@ export const POKEMON_TYPES = {
 export type TypeName = keyof typeof POKEMON_TYPES;
 
 /** タイプ名の一覧（POKEMON_TYPES の定義順） */
-export const TYPE_NAMES = Object.keys(POKEMON_TYPES) as TypeName[];
+export const TYPE_NAMES = Object.keys(POKEMON_TYPES) as readonly TypeName[];
