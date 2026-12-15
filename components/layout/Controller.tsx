@@ -10,7 +10,7 @@ type Props = {
 
 export const Controller = ({ isShowList = true }: Props) => {
   return (
-    <div className="my-6 flex justify-end gap-3">
+    <div className="my-6 flex flex-wrap justify-end gap-3">
       {/* ページ切り替え／一覧へ戻る */}
       {isShowList ? <PageNavigation /> : <BackToList />}
 
