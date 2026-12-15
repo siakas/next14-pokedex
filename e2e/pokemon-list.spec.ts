@@ -38,8 +38,6 @@ test.describe("ポケモン一覧", () => {
     await expect(
       page.getByRole("heading", { name: "リザードン" }),
     ).toBeVisible();
-    await expect(
-      page.getByRole("heading", { name: "かえんポケモン" }),
-    ).toBeVisible();
+    await expect(page.getByText("かえんポケモン")).toBeVisible();
   });
 });

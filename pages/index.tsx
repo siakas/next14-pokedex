@@ -10,6 +10,7 @@ export default function Home() {
 
   return (
     <Layout>
+      <h1 className="sr-only">ポケモン図鑑</h1>
       <Controller />
 
       {isPokemonListLoading ? (

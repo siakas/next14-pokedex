@@ -47,7 +47,7 @@ export const StatData = () => {
                 <TableCell className="text-right">{stat.base_stat}</TableCell>
                 <TableCell>
                   <Progress
-                    aria-label={stat.stat.name}
+                    aria-label={statsMapping[stat.stat.name]}
                     value={stat.base_stat}
                     indicatorClassName={statRanker(stat.base_stat)}
                     max={200}

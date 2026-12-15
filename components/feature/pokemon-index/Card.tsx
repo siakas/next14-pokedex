@@ -30,9 +30,9 @@ export const Card = ({ pokemonId }: Props) => {
       href={`/pokemon/${pokemon.id}`}
       className="relative flex aspect-square w-full flex-col items-center justify-center rounded-lg bg-gray-200 text-center text-inherit transition-colors dark:bg-gray-700 dark:hover:bg-gray-600"
     >
-      <h1 className="absolute right-1 top-1 text-xs font-semibold text-gray-400">
+      <span className="absolute right-1 top-1 text-xs font-semibold text-gray-400">
         #{pokemon.id.toString().padStart(4, "0")}
-      </h1>
+      </span>
       <Image
         src={pokemon.sprites.other["official-artwork"].front_default ?? ""}
         width={90}
