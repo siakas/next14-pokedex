@@ -1,25 +1,20 @@
-export const typesMapping: { [K: string]: string } = {
-  bug: "むし",
-  dark: "あく",
-  dragon: "ドラゴン",
-  electric: "でんき",
-  fairy: "フェアリー",
-  fighting: "かくとう",
-  fire: "ほのお",
-  flying: "ひこう",
-  ghost: "ゴースト",
-  grass: "くさ",
-  ground: "じめん",
-  ice: "こおり",
-  normal: "ノーマル",
-  poison: "どく",
-  psychic: "エスパー",
-  rock: "いわ",
-  steel: "はがね",
-  water: "みず",
-};
+import { POKEMON_TYPES, type TypeName } from "@/consts/pokemonTypes";
+import type { Pokemon, Species } from "@/types";
 
-export const statsMapping: { [K: string]: string } = {
+/** 能力値の名前（PokeAPI の stat.name） */
+export type StatName = Pokemon["stats"][number]["stat"]["name"];
+
+/** 成長の速さの名前（PokeAPI の growth_rate.name） */
+export type GrowthRateName = Species["growth_rate"]["name"];
+
+/** タマゴグループの名前（PokeAPI の egg_groups[].name） */
+export type EggGroupName = Species["egg_groups"][number]["name"];
+
+export const typesMapping = Object.fromEntries(
+  Object.entries(POKEMON_TYPES).map(([name, { ja }]) => [name, ja]),
+) as Record<TypeName, string>;
+
+export const statsMapping: Record<StatName, string> = {
   attack: "こうげき",
   defense: "ぼうぎょ",
   hp: "HP",
@@ -28,7 +23,7 @@ export const statsMapping: { [K: string]: string } = {
   speed: "すばやさ",
 };
 
-export const growthRateMapping: { [K: string]: string } = {
+export const growthRateMapping: Record<GrowthRateName, string> = {
   fast: "早い",
   "fast-then-very-slow": "早い→遅い",
   medium: "標準",
@@ -37,7 +32,7 @@ export const growthRateMapping: { [K: string]: string } = {
   "slow-then-very-fast": "遅い→早い",
 };
 
-export const eggGroupMapping: { [K: string]: string } = {
+export const eggGroupMapping: Record<EggGroupName, string> = {
   bug: "虫",
   ditto: "メタモン",
   dragon: "ドラゴン",

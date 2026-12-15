@@ -1,4 +1,5 @@
 import { Spinner } from "@/components/feature/loading/Spinner";
+import { POKEMON_TYPES } from "@/consts/pokemonTypes";
 import { useGetPokemonNames } from "@/hooks/useGetPokemonNames";
 import { cn } from "@/lib/utils";
 import { typesMapping } from "@/utils/translator";
@@ -49,10 +50,9 @@ export const Card = ({ pokemonId }: Props) => {
         {pokemon.types.map((type) => (
           <span
             key={type.slot}
-            className={cn(
-              "text-shadow mb-1 block w-[4.6rem] rounded py-1 text-center text-xs font-bold leading-normal text-white",
-              `bg-${type.type.name}`,
-            )}
+            className="text-shadow mb-1 block w-[4.6rem] rounded py-1 text-center text-xs font-bold leading-normal text-white"
+            // PokeAPI が 18 タイプ以外を返しても描画を止めない
+            style={{ backgroundColor: POKEMON_TYPES[type.type.name]?.color }}
           >
             {typesMapping[type.type.name]}
           </span>

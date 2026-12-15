@@ -1,5 +1,5 @@
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
+import { POKEMON_TYPES, TYPE_NAMES } from "@/consts/pokemonTypes";
 import { typesMapping } from "@/utils/translator";
 import type { MultipliersObject } from "@/utils/weaknesses";
 
@@ -13,17 +13,15 @@ export const DamageDataList = ({ weaknesses }: Props) => {
       <TableCell className="w-20 font-bold">{`${multiplier}x`}</TableCell>
       <TableCell>
         <div className="flex flex-wrap gap-1">
-          {Object.entries(weaknesses).map(
-            ([key, value]) =>
-              value === multiplier && (
+          {TYPE_NAMES.map(
+            (name) =>
+              weaknesses[name] === multiplier && (
                 <span
-                  key={key}
-                  className={cn(
-                    "text-shadow block w-[4.8rem] rounded py-1 text-center text-xs font-bold leading-normal text-white",
-                    `bg-${key}`,
-                  )}
+                  key={name}
+                  className="text-shadow block w-[4.8rem] rounded py-1 text-center text-xs font-bold leading-normal text-white"
+                  style={{ backgroundColor: POKEMON_TYPES[name].color }}
                 >
-                  {typesMapping[key]}
+                  {typesMapping[name]}
                 </span>
               ),
           )}
