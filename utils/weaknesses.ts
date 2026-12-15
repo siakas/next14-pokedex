@@ -1,31 +1,9 @@
+import { TYPE_NAMES, type TypeName } from "@/consts/pokemonTypes";
 import type { PokemonType } from "@/types";
 import { getTypeDetailByTypeName } from "@/utils/pokemon";
 
-/** すべてのポケモンタイプ */
-const allTypes = [
-  "normal",
-  "fire",
-  "water",
-  "electric",
-  "grass",
-  "ice",
-  "fighting",
-  "poison",
-  "ground",
-  "flying",
-  "psychic",
-  "bug",
-  "rock",
-  "ghost",
-  "dragon",
-  "dark",
-  "steel",
-  "fairy",
-] as const;
-
-export type MultipliersObject = {
-  [K in (typeof allTypes)[number]]: number;
-};
+/** タイプごとのダメージの倍率 */
+export type MultipliersObject = Record<TypeName, number>;
 
 const applyDamageRelation = (
   multipliers: MultipliersObject,
@@ -34,7 +12,7 @@ const applyDamageRelation = (
 ): MultipliersObject => {
   const result = { ...multipliers };
   for (const { name } of damageRelation) {
-    result[name as keyof MultipliersObject] *= multiplier;
+    result[name as TypeName] *= multiplier;
   }
   return result;
 };
@@ -44,7 +22,7 @@ export const getWeaknesses = async (
 ): Promise<MultipliersObject> => {
   try {
     const multipliers = Object.fromEntries(
-      allTypes.map((type) => [type, 1]),
+      TYPE_NAMES.map((type) => [type, 1]),
     ) as MultipliersObject;
 
     const typeDetails = await Promise.all(
